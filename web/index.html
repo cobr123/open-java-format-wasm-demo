@@ -288,6 +288,26 @@
                             '  }\n' +
                             '}';
                         break;
+                    case "chain-prefix-arguments":
+                        source.innerText = 'public class ExampleConfigYaml extends ExampleConfig {\n' +
+                            '\n' +
+                            '    @Comment("This is a section object list")\n' +
+                            '    private SectionObjectList<SectionObject> sectionObjectList = SectionObjectList.newBuilderForType(SectionObject.class)\n' +
+                            '            .defaultValue("asdfp", new SectionObject(1, "lorem"))\n' +
+                            '            .defaultValue("pepepepepe", new SectionObject(2, "ipsum"))\n' +
+                            '            .build();\n' +
+                            '\n' +
+                            '    private SectionObjectList<SectionObject> list = SectionObjectList.newBuilderForType(SectionObject.class)\n' +
+                            '            .defaultValue("asdfp", new SectionObject(1, "lorem"))\n' +
+                            '            .build();\n' +
+                            '\n' +
+                            '    void method() {\n' +
+                            '        SectionObjectList<SectionObject> localSectionObjectList = SectionObjectList.newBuilderForType(SectionObject.class)\n' +
+                            '                .defaultValue("asdfp", new SectionObject(1, "lorem"))\n' +
+                            '                .build();\n' +
+                            '    }\n' +
+                            '}';
+                        break;
                 }
                 formatByOpen();
             }
@@ -303,6 +323,7 @@
                     <option value="nonNlsMarkersStayOnTheLineOfTheirLiteral">nonNlsMarkersStayOnTheLineOfTheirLiteral</option>
                     <option value="tablesAfterMultiCharacterOperators">tablesAfterMultiCharacterOperators</option>
                     <option value="wrapLineComment">wrapLineComment</option>
+                    <option value="chain-prefix-arguments">chain-prefix-arguments</option>
                 </select>
                 <pre id="source" contenteditable="true" spellcheck="false" class="language-java">
 public class Main {
